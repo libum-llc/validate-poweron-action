@@ -4,6 +4,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  '@libum-llc/pipelines-core>@libum-llc/symitar': 1.31.2
+
 importers:
 
   .:
@@ -15,8 +18,8 @@ importers:
         specifier: 2.0.0
         version: 2.0.0
       '@libum-llc/symitar':
-        specifier: 1.30.0
-        version: 1.30.0
+        specifier: 1.31.2
+        version: 1.31.2
     devDependencies:
       '@eslint/eslintrc':
         specifier: ^3.3.5
@@ -444,8 +447,8 @@ packages:
   '@libum-llc/pipelines-core@2.0.0':
     resolution: {integrity: sha512-DkKKUpfs9T0xbPSQCUOD3UzHlTfpmBAUL3BEPFicFmhJur93Ho8CxzTB3JFBquovw6v9QaiOKgmDS8I6JzxhIg==, tarball: https://npm.pkg.github.com/download/@libum-llc/pipelines-core/2.0.0/3444e4c211e3dadea6f523b9614a3acb9e1e15e7}
 
-  '@libum-llc/symitar@1.30.0':
-    resolution: {integrity: sha512-3f8G2xLVz6F6oX8uZd6fRDMGimI+XG8514TWJ9LdnW2PUitj7m3WF36973FDGPVFRwHPeB3hM6HuFqVzqAnbiQ==, tarball: https://npm.pkg.github.com/download/@libum-llc/symitar/1.30.0/cbaff2da6a01e327e86713e1dff582f58140d5ff}
+  '@libum-llc/symitar@1.31.2':
+    resolution: {integrity: sha512-FWvP2NAqZvbVU9HN0U2wPZudsJAQnSVcEdWl7E+/GkBCfY+PmMlvCF0wFY+LY1JIj0zo0Xnv6a7kG9KEY+OhYg==, tarball: https://npm.pkg.github.com/download/@libum-llc/symitar/1.31.2/a0e532b732812d811835a4cb96d9bf2910d30f50}
     hasBin: true
 
   '@napi-rs/wasm-runtime@1.2.2':
@@ -2522,7 +2525,7 @@ snapshots:
 
   '@libum-llc/pipelines-core@2.0.0':
     dependencies:
-      '@libum-llc/symitar': 1.30.0
+      '@libum-llc/symitar': 1.31.2
       '@types/node': 22.20.1
       '@types/ssh2': 1.15.6
       ssh2: 1.17.0
@@ -2530,7 +2533,7 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@libum-llc/symitar@1.30.0':
+  '@libum-llc/symitar@1.31.2':
     dependencies:
       rxjs: 7.8.2
       ssh2: 1.17.0
