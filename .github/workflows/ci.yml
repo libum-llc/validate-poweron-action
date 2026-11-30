@@ -47,6 +47,12 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NGUYENDON_GITHUB_TOKEN }}
       -
+        name: Audit dependencies
+        run: pnpm audit --audit-level low
+      -
+        name: Typecheck
+        run: pnpm exec tsc --noEmit
+      -
         name: Lint
         run: pnpm lint
       -

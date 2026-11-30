@@ -3,6 +3,7 @@
 ## v2.2.1
 
 - Fix connections to hosts with direct SYM startup menus using Symitar 1.31.2.
+- Update vulnerable dependencies and check dependency security in CI.
 
 ## v2.2.0
 
