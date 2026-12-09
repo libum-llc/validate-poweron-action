@@ -3,6 +3,7 @@ import * as core from '@actions/core';
 import {
   runValidatePowerOnTask,
   PowerOnError,
+  wrapError,
   AuthenticationError,
   ConnectionError,
   InputError,
@@ -120,6 +121,10 @@ function handleError(error: unknown): void {
   }
 
   if (error instanceof Error) {
+    const wrapped = wrapError(error);
+    if (wrapped.context) {
+      core.error(`${logPrefix} Context: ${JSON.stringify(wrapped.context)}`);
+    }
     core.error(`${logPrefix} Unexpected error: ${error.message}`);
     logStack(error);
     core.setFailed(error.message);
