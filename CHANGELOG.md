@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.3
+
+- Use pipelines-core 2.0.4 and Symitar 1.31.5, removing the default 1 MiB validation source budget and 32-include cap.
+- Allow five minutes for each native validation/install compiler exchange, include compiler timing in debug traces, and bound temporary-file cleanup per file. Other operation deadlines remain unchanged.
+- Rebuild the bundled Action with the published dependencies.
+
 ## 2.2.2
 
 - Update the glob override to 14.0.6 to resolve both dependency audit advisories.
