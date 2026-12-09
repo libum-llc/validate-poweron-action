@@ -287,8 +287,8 @@ override only what you mean to stub. The same applies to
 
 ### Published v2.2 dependency
 
-Both Actions target `@libum-llc/pipelines-core@2.0.3` and Symitar
-`1.31.4`. Resolve the Action release lockfiles against published core 2.0.3.
+Both Actions target `@libum-llc/pipelines-core@2.0.4` and Symitar
+`1.31.5`. Resolve the Action release lockfiles against published core 2.0.4.
 Symitar 1.31.4 includes the configured SFTP deadline fix upstream; no local
 SDK patch is needed. Keep both exact SDK dependencies aligned.
 The former scoped Symitar override is no longer needed. Use `pnpm install --frozen-lockfile`; do not substitute workspace
