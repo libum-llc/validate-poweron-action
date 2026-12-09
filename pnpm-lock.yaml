@@ -8,11 +8,6 @@ overrides:
   minimatch@>=7 <11.0.1: ^11.0.10
   glob@>=9 <14.0.6: 14.0.6
 
-patchedDependencies:
-  '@libum-llc/symitar@1.31.3':
-    hash: 672791bf7164e0ef7b415d0086098c9d6299051861b7924d731cafdec6070f3f
-    path: patches/@libum-llc__symitar@1.31.3.patch
-
 importers:
 
   .:
@@ -21,11 +16,11 @@ importers:
         specifier: ^2.0.3
         version: 2.0.3
       '@libum-llc/pipelines-core':
-        specifier: 2.0.2
-        version: 2.0.2
+        specifier: 2.0.3
+        version: 2.0.3
       '@libum-llc/symitar':
-        specifier: 1.31.3
-        version: 1.31.3(patch_hash=672791bf7164e0ef7b415d0086098c9d6299051861b7924d731cafdec6070f3f)
+        specifier: 1.31.4
+        version: 1.31.4
     devDependencies:
       '@eslint/eslintrc':
         specifier: ^3.3.7
@@ -437,11 +432,11 @@ packages:
   '@jridgewell/trace-mapping@0.3.9':
     resolution: {integrity: sha512-3Belt6tdc8bPgAtbcmdtNJlirVoTmEb5e2gC94PnkwEW9jI6CAHUeoG85tjWP5WquqfavoMtMwiG4P926ZKKuQ==}
 
-  '@libum-llc/pipelines-core@2.0.2':
-    resolution: {integrity: sha512-EuNlBDvIcCgUwPZLJLegPR4tZxPUon5j6VYG9kuxH6AF+KQSefYO65jRNSqwvL5r0OyOsl7BTT7Bb64o2r9YqQ==, tarball: https://npm.pkg.github.com/download/@libum-llc/pipelines-core/2.0.2/d1b5e9e5216cf692bfaa10c7125cdf80fdb31c7e}
+  '@libum-llc/pipelines-core@2.0.3':
+    resolution: {integrity: sha512-GQ3Vh9F+cHfrOt0ccTUZcyrj6s6E3Uimv4/ZnUsvcFaK4FdtsJyNC/o+fiSfYKalP+iYiF5F2ry0KncWay4Trw==, tarball: https://npm.pkg.github.com/download/@libum-llc/pipelines-core/2.0.3/aa55f1f4a1cf2fd2537740509f83f252415a8437}
 
-  '@libum-llc/symitar@1.31.3':
-    resolution: {integrity: sha512-vZ/D2JNgt4nvL2gFkvu4B4ts+qEMOdwFdr//U8yl2RfDFG1vPUPR5eS/eeknqdFrEj0VW6el4aDbSNTCRQ1npQ==, tarball: https://npm.pkg.github.com/download/@libum-llc/symitar/1.31.3/5db8ba6701a7c8c50d589dd2b3c82adff26fd001}
+  '@libum-llc/symitar@1.31.4':
+    resolution: {integrity: sha512-2/QSKGGDXjehX9qzHBGFip5hH0Ao7LncckpSl9T7IhAbLzJFioJNllmG9tTnCypmiW4eldL2NuIOvHny1KbWvg==, tarball: https://npm.pkg.github.com/download/@libum-llc/symitar/1.31.4/c977620c9b59562354c97bf441b96708a41a1204}
     hasBin: true
 
   '@parcel/watcher-android-arm64@2.6.0':
@@ -2459,9 +2454,9 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@libum-llc/pipelines-core@2.0.2':
+  '@libum-llc/pipelines-core@2.0.3':
     dependencies:
-      '@libum-llc/symitar': 1.31.3(patch_hash=672791bf7164e0ef7b415d0086098c9d6299051861b7924d731cafdec6070f3f)
+      '@libum-llc/symitar': 1.31.4
       '@types/node': 22.20.7
       '@types/ssh2': 1.15.6
       ssh2: 1.17.0
@@ -2469,7 +2464,7 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@libum-llc/symitar@1.31.3(patch_hash=672791bf7164e0ef7b415d0086098c9d6299051861b7924d731cafdec6070f3f)':
+  '@libum-llc/symitar@1.31.4':
     dependencies:
       rxjs: 7.8.2
       ssh2: 1.17.0
