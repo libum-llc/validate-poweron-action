@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.2.4
+
+- Update to pipelines-core 2.0.5 and Symitar 1.31.6, with compiled preservation rules and indexed exact-name matching for large synchronization scopes.
+- Rebuild the committed Action bundle from the published dependencies. Ordered exclusion semantics, directory scans, and checksum verification remain unchanged.
+
 ## 2.2.3
 
 - Use pipelines-core 2.0.4 and Symitar 1.31.5, removing the default 1 MiB validation source budget and 32-include cap.

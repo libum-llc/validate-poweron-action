@@ -1,6 +1,6 @@
 {
   "name": "validate-poweron-action",
-  "version": "2.2.3",
+  "version": "2.2.4",
   "packageManager": "pnpm@10.20.0",
   "description": "GitHub Action to validate a PowerOn on the Jack Henry\u2122 credit union core platform",
   "main": "src/main.ts",
@@ -27,8 +27,8 @@
   "license": "MIT",
   "dependencies": {
     "@actions/core": "^2.0.3",
-    "@libum-llc/pipelines-core": "2.0.4",
-    "@libum-llc/symitar": "1.31.5"
+    "@libum-llc/pipelines-core": "2.0.5",
+    "@libum-llc/symitar": "1.31.6"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
