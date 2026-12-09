@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.2.2
+
+- Update the glob override to 14.0.6 to resolve both dependency audit advisories.
+- Use Symitar 1.31.4 for hardened Quest startup and configured SFTP channel deadlines; remove the local SDK patch.
+
+- Use pipelines-core 2.0.3 for masked Quest protocol tracing when debug is enabled.
+- Report structured Quest failure codes and operation outcomes.
+
+
 ## v2.2.1
 
 - Fix connections to hosts with direct SYM startup menus using Symitar 1.31.2.

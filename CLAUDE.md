@@ -287,9 +287,11 @@ override only what you mean to stub. The same applies to
 
 ### Published v2.2 dependency
 
-Both Actions pin published `@libum-llc/pipelines-core@2.0.0` and Symitar
-`1.31.2`. A scoped pnpm override keeps core on the same Symitar instance until
-core 2.0.1 is published; then bump core and remove that override. Use `pnpm install --frozen-lockfile`; do not substitute workspace
+Both Actions target `@libum-llc/pipelines-core@2.0.3` and Symitar
+`1.31.4`. Resolve the Action release lockfiles against published core 2.0.3.
+Symitar 1.31.4 includes the configured SFTP deadline fix upstream; no local
+SDK patch is needed. Keep both exact SDK dependencies aligned.
+The former scoped Symitar override is no longer needed. Use `pnpm install --frozen-lockfile`; do not substitute workspace
 symlinks or ignore lock drift. CI uses GitHub Packages with `NODE_AUTH_TOKEN`;
 no Git source checkout or Git credential helper is needed. Rebuild and commit
 `dist/` after dependency changes. Consumers run that inlined bundle without
