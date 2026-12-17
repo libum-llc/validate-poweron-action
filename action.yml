@@ -44,11 +44,11 @@ inputs:
     required: true
 
   symitar-app-port:
-    description: 'Compatibility input; accepted but ignored in v2.2. Configure ssh-port for the current Symitar connector transport.'
+    description: 'Compatibility input; accepted but ignored since v2.2. Configure ssh-port for the current Symitar connector transport.'
     required: false
 
   connection-type:
-    description: 'Compatibility input; accepted but ignored in v2.2. The Symitar connector currently uses SSH regardless of this value.'
+    description: 'Compatibility input; accepted but ignored since v2.2. The Symitar connector currently uses SSH regardless of this value.'
     required: false
     default: 'ssh'
 

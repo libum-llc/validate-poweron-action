@@ -30,7 +30,7 @@ ___
 
 ### Symitar Connection and Host Trust
 
-The Symitar connector uses SSH in v2.2; this does not restrict future protocols. `connection-type` and `symitar-app-port` remain accepted but are ignored in this release. Omit them from new workflows. A future protocol selection must not silently reinterpret retained legacy values.
+The Symitar connector uses SSH in v2.3; this does not restrict future protocols. `connection-type` and `symitar-app-port` remain accepted but are ignored in this release. Omit them from new workflows. A future protocol selection must not silently reinterpret retained legacy values.
 
 Provide both AIX/SSH and Symitar credentials. Set `ssh-host-key` to the base64 field of an administrator-approved SSH public key, or provision the agent service account's `~/.ssh/known_hosts` with `ssh-keygen` available. The key is not a private key, a SHA256 fingerprint, or a complete `known_hosts` line. Unknown or changed trust fails with an error; the action never prompts for `yes` or accepts a new key automatically.
 
@@ -38,7 +38,7 @@ Examples use `vars.SYMITAR_SSH_HOST_KEY` for that approved public value. `api-ke
 
 ### Basic Example
 
-The Symitar connector uses SSH in v2.2. Supply both AIX/SSH and Symitar credentials and an approved host key.
+The Symitar connector uses SSH in v2.3. Supply both AIX/SSH and Symitar credentials and an approved host key.
 
 ```yaml
 name: Validate PowerOn Files
@@ -52,7 +52,7 @@ jobs:
     runs-on: self-hosted
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0  # Required for git diff to work
 
@@ -220,8 +220,8 @@ Every example in this README sets `fetch-depth: 0` for this reason. It is only n
 | `ssh-port` | The port to connect to the SSH server | No | `22` |
 | `ssh-host-key` | Approved SSH host public key base64 field; otherwise use preconfigured known_hosts. | No | - |
 | `api-key` | Your PowerOn Pipelines API Key from [Libum Portal](https://portal.libum.io) | Yes | - |
-| `symitar-app-port` | Compatibility input, accepted but ignored in v2.2. Configure `ssh-port` instead. | No | - |
-| `connection-type` | Compatibility input, accepted but ignored in v2.2. Every value uses the Symitar connector over SSH. | No | `ssh` |
+| `symitar-app-port` | Compatibility input, accepted but ignored since v2.2. Configure `ssh-port` instead. | No | - |
+| `connection-type` | Compatibility input, accepted but ignored since v2.2. Every value uses the Symitar connector over SSH. | No | `ssh` |
 | `poweron-directory` | The directory in the repository to monitor PowerOn changes in | No | `REPWRITERSPECS/` |
 | `target-branch` | Bare branch name to compare against for changed files (e.g. `main`). Defaults to the pull request base branch on `pull_request` events. The `origin/` and `refs/heads/` prefixes are rejected with an error. | No | - |
 | `validate-ignore` | List of PowerOn filenames to ignore during validation. Accepts commas, newlines, or YAML list entries — see [List Inputs](#list-inputs). | No | `''` |
@@ -266,7 +266,7 @@ Please share your thoughts with us through our [Feedback Portal](https://feedbac
 ### PowerOn Source Line Endings
 
 Prepare PowerOn source and includes with LF endings. The Symitar compiler may
-reject CRLF source, and v2.2 validates and synchronizes the saved bytes without
+reject CRLF source, and v2.3 validates and synchronizes the saved bytes without
 normalizing them. For a repository whose PowerOn text lives in `REPWRITERSPECS`,
 use this `.gitattributes` rule:
 
