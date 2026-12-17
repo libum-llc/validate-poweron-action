@@ -16,12 +16,12 @@ jobs:
     steps:
       -
         name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       -
         name: Setup pnpm
-        uses: pnpm/action-setup@v3
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         # No `version:` on purpose — action-setup then reads `packageManager`
         # from package.json, so CI uses the exact pnpm that produced
         # pnpm-lock.yaml and the committed dist/. pnpm majors hoist
@@ -29,7 +29,7 @@ jobs:
         # local/CI mismatch makes the "Check dist" step unsatisfiable.
       -
         name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           # Must match the Node used to build the committed dist/. ncc output
           # differs between Node majors, so a mismatch makes the "Check dist"

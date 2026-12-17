@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3.0
+
+- Adopt pipelines-core 2.1.0 and Node 24 types. Use Symitar in connection logs and distinguish logout warnings from task failures.
+
 ## 2.2.4
 
 - Update to pipelines-core 2.0.5 and Symitar 1.31.6, with compiled preservation rules and indexed exact-name matching for large synchronization scopes.
