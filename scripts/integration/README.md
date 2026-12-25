@@ -22,18 +22,15 @@ In the `symitar-integration` environment, configure:
   the runner service account's `~/.ssh/known_hosts`. Never automatically accept
   an unknown key. Preflight performs no login.
 
-Relevant trusted branch pushes run the suite and attach results to the PR.
-Manual dispatch is also supported. Fork PRs and Dependabot do not run it.
+Relevant pushes to `main` and manual dispatches on `main` run the live suite.
+PRs run offline CI only. Restrict the integration environment to `main` and
+require reviewer approval in repository settings.
 Never blindly rerun a failed job: rerun attempts are blocked. Review the cause
 and any remaining fixture journal before a fresh dispatch. No test changes
 credentials, injects authentication failures, or retries a failed connection.
 
 After an operator resolves a console lock or text-login condition, run only one
-authorized fresh attempt at a time. A successful manual dispatch can validate
-the same commit without replacing the failed push run in the PR check rollup.
-Before merging, verify the PR-associated checks themselves; a subsequent reviewed
-branch revision must pass the normal push-triggered live suite and offline CI.
-Do not bypass the required checks or relax the rerun guard to clear that status.
+authorized fresh attempt at a time. Verify the selected main revision before dispatch.
 
 The workflow summary and `symitar-live-evidence` artifact contain each scenario's
 elapsed milliseconds and outcome. Each Action has a three-minute timeout; this

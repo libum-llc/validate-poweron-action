@@ -6,8 +6,23 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-main
+  cancel-in-progress: false
+
 jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/ci.yml
+    secrets:
+      NGUYENDON_GITHUB_TOKEN: ${{ secrets.NGUYENDON_GITHUB_TOKEN }}
+
   publish:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -15,47 +30,27 @@ jobs:
       -
         name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      -
-        name: Get version from package.json
-        id: package-version
-        run: |
-          VERSION=$(node -p "require('./package.json').version")
-          echo "version=$VERSION" >> $GITHUB_OUTPUT
-          echo "tag=v$VERSION" >> $GITHUB_OUTPUT
-      -
-        name: Check if release exists
-        id: check-release
+        with:
+          persist-credentials: false
+      - name: Publish verified revision
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v${{ steps.package-version.outputs.version }} >/dev/null 2>&1; then
-            echo "exists=true" >> $GITHUB_OUTPUT
-            echo "Release v${{ steps.package-version.outputs.version }} already exists. Skipping publish."
-          else
-            echo "exists=false" >> $GITHUB_OUTPUT
-            echo "No existing release found. Will publish v${{ steps.package-version.outputs.version }}"
+          set -euo pipefail
+          version=$(jq -er '.version | select(type == "string")' package.json)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
+          tag="v$version"
+          major="v${version%%.*}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "$tag already released"
+            exit 0
           fi
-      -
-        name: Create and push tag
-        if: steps.check-release.outputs.exists == 'false'
-        run: |
+          # Do not move the major tag backwards on a stale run.
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          gh auth setup-git
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git tag -a v${{ steps.package-version.outputs.version }} -m "Release v${{ steps.package-version.outputs.version }}"
-          git push origin v${{ steps.package-version.outputs.version }}
-      -
-        name: Update major version tag
-        if: steps.check-release.outputs.exists == 'false'
-        run: |
-          MAJOR_VERSION=$(echo ${{ steps.package-version.outputs.version }} | cut -d. -f1)
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git tag -fa v$MAJOR_VERSION -m "Update v$MAJOR_VERSION to ${{ steps.package-version.outputs.tag }}"
-          git push origin v$MAJOR_VERSION --force
-      -
-        name: Create GitHub Release
-        if: steps.check-release.outputs.exists == 'false'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ steps.package-version.outputs.tag }}
-        run: gh release create "$TAG" --verify-tag --title "$TAG" --notes ""
+          git tag -a "$tag" -m "Release $tag"
+          git tag -fa "$major" -m "Update $major to $tag"
+          git push --atomic origin "refs/tags/$tag" "+refs/tags/$major"
+          gh release create "$tag" --verify-tag --title "$tag" --notes ""

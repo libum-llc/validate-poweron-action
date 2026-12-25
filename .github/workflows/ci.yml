@@ -1,9 +1,10 @@
 name: ci
 
 on:
-  push:
-    branches:
-      - main
+  workflow_call:
+    secrets:
+      NGUYENDON_GITHUB_TOKEN:
+        required: true
   pull_request:
   workflow_dispatch:
 
@@ -37,13 +38,14 @@ jobs:
           # and dirty on the other. 24 matches poweron-pipelines and the Node
           # that GitHub now actually runs node20 actions on.
           node-version: 24
-          cache: pnpm
+          # Never save the private package store in a public repository cache.
+          package-manager-cache: false
           registry-url: 'https://npm.pkg.github.com'
           scope: '@libum-llc'
       -
         name: Install dependencies
         # Both private dependencies are fetched from GitHub Packages.
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile --ignore-scripts
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NGUYENDON_GITHUB_TOKEN }}
       -
