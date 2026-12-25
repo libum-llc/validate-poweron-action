@@ -1,10 +1,9 @@
 name: live-integration
 
-# Trusted branch pushes attach live evidence to the PR. Never run untrusted
-# fork code with host credentials. One connector, sequential cases, no retries.
+# Reserve the credentialed runner for merged revisions.
 on:
   push:
-    branches-ignore: [main, 'dependabot/**']
+    branches: [main]
     paths:
       - 'src/**'
       - 'dist/**'
@@ -29,7 +28,7 @@ concurrency:
 jobs:
   symitar:
     name: Symitar Connector Live Integration
-    if: github.actor != 'dependabot[bot]' && github.run_attempt == 1
+    if: github.ref == 'refs/heads/main' && github.actor != 'dependabot[bot]' && github.run_attempt == 1
     environment: symitar-integration
     runs-on:
       group: Symitar

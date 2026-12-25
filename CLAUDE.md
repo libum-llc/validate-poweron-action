@@ -299,7 +299,7 @@ registry credentials.
 
 ### Live integration
 
-See `scripts/integration/README.md`. Trusted branch pushes and manual dispatch
+See `scripts/integration/README.md`. Relevant main pushes and manual dispatch on main
 exercise the committed bundle through the Symitar connector. Licensing alone
 is simulated for the configured organization ID. Scenarios cover server checksum
 selection, no-op, local-only git-diff selection, exclusions, and aggregated
