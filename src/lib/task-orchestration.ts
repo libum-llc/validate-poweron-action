@@ -10,7 +10,7 @@ import {
   type RepoConfig,
   type SyncMethod,
   type ValidatePowerOnConfig,
-} from '@libum-llc/pipelines-core';
+} from '@libum-llc/pipelines-core/validation';
 
 import { getBoolInput, getInput, isValidNumber } from './utils';
 

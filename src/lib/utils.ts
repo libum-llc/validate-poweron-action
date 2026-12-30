@@ -2,7 +2,11 @@ import * as core from '@actions/core';
 
 import { execFileSync } from 'child_process';
 
-import { ChangedFile, FileStatus, InputError } from '@libum-llc/pipelines-core';
+import {
+  ChangedFile,
+  FileStatus,
+  InputError,
+} from '@libum-llc/pipelines-core/validation';
 
 /**
  * Input names whose `action.yml` spelling is not a plain camelCase to

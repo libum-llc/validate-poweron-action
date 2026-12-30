@@ -1,6 +1,6 @@
 import { execFileSync } from 'child_process';
 
-import { InputError } from '@libum-llc/pipelines-core';
+import { InputError } from '@libum-llc/pipelines-core/validation';
 
 import {
   getInput,

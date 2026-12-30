@@ -9,7 +9,7 @@ import {
   InputError,
   SymNumberError,
   ValidationError,
-} from '@libum-llc/pipelines-core';
+} from '@libum-llc/pipelines-core/validation';
 
 import { exitWhenFlushed } from './lib/exit';
 import { validatePowerOnDependencies } from './validate/dependencies';

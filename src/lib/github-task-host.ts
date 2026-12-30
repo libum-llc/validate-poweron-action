@@ -1,6 +1,6 @@
 import * as core from '@actions/core';
 
-import { type TaskHost } from '@libum-llc/pipelines-core';
+import { type TaskHost } from '@libum-llc/pipelines-core/validation';
 
 import { getInput as getActionInput, toActionInputName } from './utils';
 

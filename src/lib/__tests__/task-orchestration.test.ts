@@ -1,6 +1,9 @@
 import * as core from '@actions/core';
 
-import { InputError, SymNumberError } from '@libum-llc/pipelines-core';
+import {
+  InputError,
+  SymNumberError,
+} from '@libum-llc/pipelines-core/validation';
 
 import { loadValidateConfig } from '../task-orchestration';
 
