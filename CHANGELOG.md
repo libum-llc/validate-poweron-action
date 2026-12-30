@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3.1
+
+- Update the Symitar connector used for validation.
+
 ## 2.3.0
 
 - Adopt pipelines-core 2.1.0 and Node 24 types. Use Symitar in connection logs and distinguish logout warnings from task failures.

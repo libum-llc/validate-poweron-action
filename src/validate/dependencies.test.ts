@@ -1,21 +1,20 @@
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
-import { getSkipReasonForFile } from '@libum-llc/symitar';
+import { getSkipReasonForFile } from '@libum-llc/symitar/validation';
+import type { Logger, PipelineClient } from '@libum-llc/pipelines-core';
 import {
   createQuestClient,
   runValidatePowerOnTask,
-  type PipelineClient,
-  type Logger,
   type ValidatePowerOnConfig,
   type ValidatePowerOnTaskDependencies,
-} from '@libum-llc/pipelines-core';
+} from '@libum-llc/pipelines-core/validation';
 import { validatePowerOnDependencies } from './dependencies';
 
 // Real core runner/filter and GitHub host. Only host-side PowerOn inspection
 // and the live connection are stubbed; no test contacts a Symitar console.
-jest.mock('@libum-llc/symitar', () => ({
-  ...jest.requireActual('@libum-llc/symitar'),
+jest.mock('@libum-llc/symitar/validation', () => ({
+  ...jest.requireActual('@libum-llc/symitar/validation'),
   getSkipReasonForFile: jest.fn().mockResolvedValue(null),
 }));
 const getSkipReasonForFileMock = jest.mocked(getSkipReasonForFile);

@@ -4,7 +4,7 @@ import {
   filterChangedFilesWithReport,
   validateApiKey,
   type ValidatePowerOnTaskDependencies,
-} from '@libum-llc/pipelines-core';
+} from '@libum-llc/pipelines-core/validation';
 import { createGitHubTaskHost } from '../lib/github-task-host';
 import { getChangedFilesInDir } from '../lib/utils';
 import { loadValidateConfig } from '../lib/task-orchestration';
